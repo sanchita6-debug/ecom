@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product page</title>
+</head>
+<style>
+    #root {
+
+    }
+
+    img{
+        width: 100%;
+    }
+</style>
+<body>
+    <h2>Welcome to Ecom website</h2>
+
+    <div id="root">
+        <!--All the product come here-->
+    </div>
+</body>
+</html>
+<script>
+    const api = fetch('https://fakestoreapi.com/products')
+    // const data = fetch(api)
+    //.then(res) => res.json()
+
+    //console.log(data);
+  
+    fetch(api)
+  .then((res)=>res.json())
+  .then((data)=>{
+    console.log(data)
+    displayCart(data)
+  })
+
+  function displayCart(arr) {
+    arr.forEach((el) => {
+        console.log(el);
+        
+        const box = document.createElement("div");
+
+        const image = document.createElement("img");
+        image.setAttribute("src", el.image);
+
+        const title = document.createElement("h3");
+        title.textContent = `title: ${el.title}`;
+
+        const category = document.createElement("h4");
+        category.textContent = `category: ${el.category}`;
+
+         const description = document.createElement("p");
+         description.textContent = `category: ${el.description}`;
+
+         const price = document.createElement("button");
+         price.textContent = `category: ${el.price}`;
+
+         const rating = document.createElement("button");
+         rating.textContent = `category: ${el.rating}`;
+
+        box.append(image, title, category, description, price, rating);
+
+        document.querySelector("#root").append(box)
+    });
+  }
+</script>
